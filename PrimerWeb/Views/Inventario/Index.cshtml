@@ -1,0 +1,121 @@
+﻿@model IEnumerable<PrimerWeb.Models.Producto>
+@{
+    ViewData["Title"] = "Inventario";
+    var lista = Model.ToList();
+    var totalProductos = lista.Count;
+    var totalUnidades = lista.Sum(p => p.Cantidad);
+    var stockBajo = lista.Count(p => p.Cantidad <= 5);
+    var valorTotal = lista.Sum(p => p.Cantidad * p.Precio);
+    var esAdmin = User.IsInRole("Admin");
+}
+
+<div class="pos-diorama-header mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="badge bg-dark border border-light border-opacity-25 mb-1">Panel de Control</span>
+            <h2 class="mb-1 fw-bold">Inventario de Productos</h2>
+            <p class="mb-0 text-light opacity-75 small">
+                @(esAdmin
+                    ? "Tienes permisos de administrador para registrar nuevos artículos en SQL Server."
+                    : "Vista de consulta activa: puedes revisar existencias y precios en tiempo real.")
+            </p>
+        </div>
+        @if (esAdmin)
+        {
+            <a asp-action="Crear" class="btn btn-pos-primary">
+                + Agregar Producto
+            </a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="pos-kpi">
+            <div class="pos-kpi-label">Productos</div>
+            <div class="pos-kpi-value">@totalProductos</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="pos-kpi kpi-magenta">
+            <div class="pos-kpi-label">Unidades en stock</div>
+            <div class="pos-kpi-value">@totalUnidades</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="pos-kpi">
+            <div class="pos-kpi-label">Stock bajo (≤ 5)</div>
+            <div class="pos-kpi-value">@stockBajo</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="pos-kpi kpi-magenta">
+            <div class="pos-kpi-label">Valor estimado</div>
+            <div class="pos-kpi-value">@valorTotal.ToString("C")</div>
+        </div>
+    </div>
+</div>
+
+<div class="pos-card p-3 p-md-4">
+    <div class="row g-2 align-items-center mb-3">
+        <div class="col-md-6">
+            <input type="search" id="filtroInventario" class="form-control"
+                   placeholder="Buscar por nombre o descripción..." aria-label="Buscar producto" />
+        </div>
+        <div class="col-md-6 text-md-end text-muted small">
+            Mostrando <strong id="contadorFilas">@totalProductos</strong> de @totalProductos registros
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table pos-table align-middle mb-0" id="tablaInventario">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!lista.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            Aún no hay productos registrados.
+                            @if (esAdmin)
+                            {
+                                <a asp-action="Crear" class="ms-1 fw-semibold text-decoration-none" style="color: var(--accent-magenta);">
+                                    Agrega el primero
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in lista)
+                    {
+                        var bajo = item.Cantidad <= 5;
+                        <tr class="fila-producto">
+                            <td class="fw-semibold text-muted">#@item.Id</td>
+                            <td class="fw-bold col-nombre">@item.Nombre</td>
+                            <td class="text-muted col-desc">@(string.IsNullOrWhiteSpace(item.Descripcion) ? "Sin descripción" : item.Descripcion)</td>
+                            <td>
+                                <span class="badge rounded-pill px-3 py-2 @(bajo ? "badge-stock-low" : "badge-stock-ok")">
+                                    @item.Cantidad @(bajo ? "· Bajo" : "· OK")
+                                </span>
+                            </td>
+                            <td>@item.Precio.ToString("C")</td>
+                            <td class="fw-bold">@((item.Cantidad * item.Precio).ToString("C"))</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {<script src="~/js/inventario.js" asp-append-version="true"></script>}

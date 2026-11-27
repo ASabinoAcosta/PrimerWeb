@@ -1,0 +1,41 @@
+﻿@model PrimerWeb.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="pos-diorama-header text-center mb-3">
+            <span class="badge badge-rol-user mb-2">Acceso al Sistema</span>
+            <h2 class="mb-1 fw-bold">Iniciar Sesión</h2>
+            <p class="mb-0 text-light opacity-75 small">Ingresa con tu cuenta para acceder al inventario.</p>
+        </div>
+
+        <div class="pos-card p-4">
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label fw-semibold">Contraseña</label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-pos-primary">Entrar al POS</button>
+                    <a asp-action="Registro" class="btn btn-outline-dark btn-sm">Crear cuenta nueva</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

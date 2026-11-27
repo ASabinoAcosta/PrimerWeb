@@ -1,0 +1,215 @@
+﻿:root {
+    --bg-canvas: #fff8fa;
+    --bg-surface: #ffffff;
+    --bg-mint-soft: #eaf8f5;
+    --ink-carbon: #16161a;
+    --ink-muted: #55525c;
+    --accent-magenta: #e62e7a;
+    --accent-magenta-dark: #b81b5d;
+    --accent-jade: #2fa893;
+    --border-soft: rgba(22, 22, 26, 0.12);
+    --shadow-card: 0 10px 28px rgba(22, 22, 26, 0.08);
+    --shadow-pop: 0 14px 32px rgba(230, 46, 122, 0.18);
+}
+
+body.pos-theme {
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(circle at 8% 12%, rgba(230, 46, 122, 0.12) 0, rgba(230, 46, 122, 0) 34%), radial-gradient(circle at 92% 18%, rgba(47, 168, 147, 0.14) 0, rgba(47, 168, 147, 0) 36%), radial-gradient(circle at 85% 88%, rgba(230, 46, 122, 0.09) 0, rgba(230, 46, 122, 0) 32%);
+    color: var(--ink-carbon);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+/* Barra superior estilo marco teatral */
+.pos-navbar {
+    background: linear-gradient(90deg, var(--ink-carbon) 0%, #241922 55%, var(--ink-carbon) 100%);
+    border-bottom: 3px solid var(--accent-magenta);
+    box-shadow: 0 6px 20px rgba(22, 22, 26, 0.16);
+}
+
+.pos-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+}
+
+.pos-brand-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px 4px 10px 4px;
+    background: var(--accent-magenta);
+    color: #fff;
+    font-size: 0.95rem;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+/* Tarjetas tipo marco/diorama con entrada suave */
+.pos-card {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 22px 6px 22px 6px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    animation: posFadeUp 0.35s ease both;
+}
+
+    .pos-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(230, 46, 122, 0.35);
+        box-shadow: var(--shadow-pop);
+    }
+
+.pos-diorama-header {
+    background: var(--ink-carbon);
+    color: #fff;
+    border-radius: 20px 4px 24px 8px;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 3px solid var(--accent-jade);
+    position: relative;
+    overflow: hidden;
+}
+
+    .pos-diorama-header::after {
+        content: "✦";
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.6rem;
+        color: rgba(230, 46, 122, 0.55);
+    }
+
+/* Métricas rápidas UX */
+.pos-kpi {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-soft);
+    border-left: 5px solid var(--accent-jade);
+    border-radius: 16px 6px 16px 6px;
+    padding: 0.95rem 1.15rem;
+    transition: transform 0.2s ease;
+}
+
+    .pos-kpi.kpi-magenta {
+        border-left-color: var(--accent-magenta);
+    }
+
+    .pos-kpi:hover {
+        transform: translateY(-2px);
+    }
+
+.pos-kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ink-muted);
+    font-weight: 600;
+}
+
+.pos-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--ink-carbon);
+}
+
+/* Botones personalizados */
+.btn-pos-primary {
+    background-color: var(--accent-magenta);
+    border-color: var(--accent-magenta);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 12px 4px 12px 4px;
+    padding: 0.52rem 1.15rem;
+    transition: all 0.2s ease;
+}
+
+    .btn-pos-primary:hover,
+    .btn-pos-primary:focus {
+        background-color: var(--accent-magenta-dark);
+        border-color: var(--accent-magenta-dark);
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(230, 46, 122, 0.3);
+    }
+
+.btn-pos-jade {
+    background-color: var(--accent-jade);
+    border-color: var(--accent-jade);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 12px 4px 12px 4px;
+    padding: 0.52rem 1.15rem;
+}
+
+    .btn-pos-jade:hover {
+        background-color: #248876;
+        border-color: #248876;
+        color: #fff;
+    }
+
+/* Insignias de rol y estado */
+.badge-rol-admin {
+    background-color: rgba(230, 46, 122, 0.14);
+    color: var(--accent-magenta-dark);
+    border: 1px solid rgba(230, 46, 122, 0.35);
+    font-weight: 700;
+}
+
+.badge-rol-user {
+    background-color: rgba(47, 168, 147, 0.16);
+    color: #1c7c6b;
+    border: 1px solid rgba(47, 168, 147, 0.38);
+    font-weight: 700;
+}
+
+.badge-stock-low {
+    background-color: #fff0f4;
+    color: #b81b5d;
+    border: 1px solid #f5b5cf;
+}
+
+.badge-stock-ok {
+    background-color: var(--bg-mint-soft);
+    color: #1c7c6b;
+    border: 1px solid #a9e3d7;
+}
+
+/* Tabla con hover suave */
+.pos-table thead th {
+    background-color: var(--ink-carbon);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 0.85rem 1rem;
+}
+
+.pos-table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+    .pos-table tbody tr:hover {
+        background-color: var(--bg-mint-soft);
+    }
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-magenta);
+    box-shadow: 0 0 0 0.2rem rgba(230, 46, 122, 0.18);
+}
+
+@keyframes posFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
